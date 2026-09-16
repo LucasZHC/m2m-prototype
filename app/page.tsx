@@ -78,7 +78,7 @@ export default function LandingPage() {
             fontWeight: 500,
           }}
         >
-          北京四中 · 校友与在校生
+          BHSFIC Mentor to Mentee
         </p>
 
         <h1
@@ -94,7 +94,7 @@ export default function LandingPage() {
             margin: '0 auto 28px',
           }}
         >
-          你想知道的，刚好有人经历过
+          与学长学姐们直接交流
         </h1>
 
         <p
@@ -108,7 +108,7 @@ export default function LandingPage() {
             fontFamily: 'var(--font-noto-sans), sans-serif',
           }}
         >
-          M2M 是四中自己的地方。校友在这里留下他们真实经历过的，在校生来这里读、来这里问。没有商业利益，没有标准答案，只有同一所学校走出去的人彼此说的话。
+          选学校、选专业，或是想了解大学里的日常，都可以从学长学姐的经历中找到参考。M2M平台旨在帮助四中在校生找到相关校友，阅读他们的分享，提出自己的问题。
         </p>
 
         <div
