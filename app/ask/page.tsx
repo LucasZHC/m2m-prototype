@@ -8,7 +8,7 @@ import type { Database } from '@/app/lib/database.types'
 
 type SchoolRow = Database['public']['Tables']['schools']['Row']
 type AmbassadorRow = Database['public']['Tables']['ambassadors']['Row']
-type UserRow = Database['public']['Tables']['users']['Row']
+type UserRow = Pick<Database['public']['Tables']['users']['Row'], 'id' | 'name'>
 type AmbassadorWithRels = AmbassadorRow & { user: UserRow; school: SchoolRow }
 
 type CommPref = '文字回复' | '视频或电话' | '微信'
@@ -78,7 +78,7 @@ function AskPageInner() {
         supabase.from('schools').select('*').order('name_zh'),
         supabase
           .from('ambassadors')
-          .select('*, user:users!ambassadors_id_fkey(*), school:schools(*)'),
+          .select('*, user:users!ambassadors_id_fkey(id,name), school:schools(*)').eq('questions_paused', false),
       ])
       if (cancelled) return
       if (schoolsRes.error || ambsRes.error) {
